@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALS Student Enrollment Application — Culaba District</title>
+    <!-- Bootstrap 5 CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --blue: #0052ff;
+            --blue-hover: #0043d4;
+            --navy: #0f172a;
+            --surface: #ffffff;
+            --bg: #f8fafc;
+            --border: #e2e8f0;
+            --text: #0f172a;
+            --text2: #475569;
+            --text3: #94a3b8;
+            --green: #10b981;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 50px;
+        }
+
+        .header-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 30px 0 50px;
+            margin-bottom: -35px;
+        }
+
+        .app-container {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .form-card {
+            background: var(--surface);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border);
+            padding: 35px;
+            position: relative;
+            min-height: 540px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .stepper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            z-index: 2;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            color: var(--text3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .step.active .step-circle {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: white;
+            box-shadow: 0 0 0 4px rgba(0, 82, 255, 0.15);
+        }
+
+        .step.done .step-circle {
+            background: var(--green);
+            border-color: var(--green);
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text3);
+        }
+
+        .step.active .step-label { color: var(--blue); }
+        .step.done .step-label { color: var(--green); }
+
+        .step-connector {
+            flex: 1;
+            height: 2px;
+            background: var(--border);
+            margin: 0 8px;
+            margin-top: -22px;
+        }
+
+        .step-connector.done { background: var(--green); }
+
+        .form-section { display: none; }
+        .form-section.active { display: block; }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(0, 82, 255, 0.08);
+            color: var(--blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text2);
+            margin-bottom: 6px;
+        }
+
+        .form-control, .form-select {
+            border-radius: 12px;
+            padding: 11px 14px;
+            border: 1.5px solid var(--border);
+            font-size: 0.92rem;
+            background-color: #fafafa;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(0, 82, 255, 0.12);
+            background-color: #fff;
+        }
+
+        .btn-blue {
+            background-color: var(--blue);
+            color: white;
+            border-radius: 12px;
+            padding: 11px 24px;
+            font-weight: 700;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-blue:hover {
+            background-color: var(--blue-hover);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-bg">
+        <div class="app-container text-center">
+            <h4 class="fw-bold mb-1">Alternative Learning System (ALS)</h4>
+            <p class="small text-white-50 mb-0">Learner Online Enrollment Application — Culaba District</p>
+        </div>
+    </div>
+
+    <div class="app-container mt-4">
+        <div class="form-card">
+            
+            <!-- STEPPER -->
+            <div class="stepper">
+                <div class="step active" id="st-1">
+                    <div class="step-circle">1</div>
+                    <span class="step-label">Personal</span>
+                </div>
+                <div class="step-connector" id="conn-1"></div>
+                <div class="step active" id="st-2">
+                    <div class="step-circle">2</div>
+                    <span class="step-label">Address</span>
+                </div>
+                <div class="step-connector" id="conn-2"></div>
+                <div class="step" id="st-3">
+                    <div class="step-circle">3</div>
+                    <span class="step-label">Contact</span>
+                </div>
+                <div class="step-connector" id="conn-3"></div>
+                <div class="step" id="st-4">
+                    <div class="step-circle">4</div>
+                    <span class="step-label">School & Ref</span>
+                </div>
+            </div>
+
+            <!-- FORM -->
+            <form id="learnerApplyForm" onsubmit="handleFormSubmit(event)">
+                
+                <!-- STEP 1: Personal Info -->
+                <div class="form-section active" id="sec-1">
+                    <div class="section-head">
+                        <div class="section-icon"><i class="bi bi-person-fill"></i></div>
+                        <div>
+                            <h5 class="fw-bold mb-0">Personal Information</h5>
+                            <small class="text-secondary">Ilagay ang iyong pangalan at personal na detalye</small>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">First Name *</label>
+                            <input type="text" class="form-control" id="first_name" placeholder="Juan" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Middle Name *</label>
+                            <input type="text" class="form-control" id="middle_name" placeholder="Dela Cruz" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Last Name *</label>
+                            <input type="text" class="form-control" id="last_name" placeholder="Santos" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Suffix (Optional)</label>
+                            <input type="text" class="form-control" id="suffix" placeholder="Jr., III, N/A">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Sex *</label>
+                            <select class="form-select" id="sex" required>
+                                <option value="">Select Sex</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Date of Birth *</label>
+                            <input type="date" class="form-control" id="birthdate" required onchange="calculateAge()">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Age</label>
+                            <input type="number" class="form-control" id="age" readonly placeholder="Auto-calculated">
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-4">
+                        <button type="button" class="btn btn-blue" onclick="nextStep(2)">Next Step <i class="bi bi-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Address -->
+                <div class="form-section" id="sec-2">
+                    <div class="section-head">
+                        <div class="section-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                        <div>
+                            <h5 class="fw-bold mb-0">Address & Municipality</h5>
+                            <small class="text-secondary">Piliin ang iyong munisipyo at barangay sa Biliran</small>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Municipality *</label>
+                            <select class="form-select" id="municipality" required>
+                                <option value="Culaba">Municipality of Culaba</option>
+                                <option value="Naval">Municipality of Naval</option>
+                                <option value="Almeria">Municipality of Almeria</option>
+                                <option value="Biliran">Municipality of Biliran</option>
+                                <option value="Cabucgayan">Municipality of Cabucgayan</option>
+                                <option value="Caibiran">Municipality of Caibiran</option>
+                                <option value="Kawayan">Municipality of Kawayan</option>
+                                <option value="Maripipi">Municipality of Maripipi</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Barangay *</label>
+                            <input type="text" class="form-control" id="barangay" placeholder="e.g. Brgy. Centro, Bool, etc." required>
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label">Complete Home Address *</label>
+                            <input type="text" class="form-control" id="full_address" placeholder="House / Street / Zone, Brgy. Culaba, Biliran" required>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <button type="button" class="btn btn-light" onclick="prevStep(1)"><i class="bi bi-arrow-left"></i> Back</button>
+                        <button type="button" class="btn btn-blue" onclick="nextStep(3)">Next Step <i class="bi bi-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Contact & Email -->
+                <div class="form-section" id="sec-3">
+                    <div class="section-head">
+                        <div class="section-icon"><i class="bi bi-envelope-check-fill"></i></div>
+                        <div>
+                            <h5 class="fw-bold mb-0">Contact & Gmail Address</h5>
+                            <small class="text-secondary">Dito ipadala ang imong Account Credentials (Username & Password)</small>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Gmail Address *</label>
+                            <input type="email" class="form-control" id="email" placeholder="yourname@gmail.com" required>
+                            <small class="text-muted fs-7">Siguraduhing tama ang Gmail address kay didto mo-email ang maestra sa imong credentials.</small>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Contact Number *</label>
+                            <input type="tel" class="form-control" id="contact" placeholder="09123456789" required>
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label">Facebook Profile Name / Link *</label>
+                            <input type="text" class="form-control" id="facebook" placeholder="fb.com/yourname o Pangalan sa Facebook" required>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <button type="button" class="btn btn-light" onclick="prevStep(2)"><i class="bi bi-arrow-left"></i> Back</button>
+                        <button type="button" class="btn btn-blue" onclick="nextStep(4)">Next Step <i class="bi bi-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- STEP 4: Last School & Teacher Referral -->
+                <div class="form-section" id="sec-4">
+                    <div class="section-head">
+                        <div class="section-icon"><i class="bi bi-mortarboard-fill"></i></div>
+                        <div>
+                            <h5 class="fw-bold mb-0">Last Grade Attended & Teacher Code</h5>
+                            <small class="text-secondary">Huling baitang na pinag-aralan at Referral Code (kung mayroon)</small>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Last Grade Level Attended *</label>
+                            <select class="form-select" id="last_school" required>
+                                <option value="Kindergarten">Kindergarten</option>
+                                <option value="Grade 1">Grade 1</option>
+                                <option value="Grade 2">Grade 2</option>
+                                <option value="Grade 3">Grade 3</option>
+                                <option value="Grade 4">Grade 4</option>
+                                <option value="Grade 5">Grade 5</option>
+                                <option value="Grade 6">Grade 6 (Elementary Level)</option>
+                                <option value="Grade 7">Grade 7</option>
+                                <option value="Grade 8">Grade 8</option>
+                                <option value="Grade 9">Grade 9</option>
+                                <option value="Grade 10">Grade 10 (Junior High School Level)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Teacher Referral Code (Optional)</label>
+                            <input type="text" class="form-control" id="referral_code" placeholder="e.g. TCH-CULABA-101">
+                            <small class="text-muted">Kung gihatagan ka ug referral code sa imong Mobile Teacher, ibutang kini dire.</small>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info mt-4 d-flex align-items-center gap-2 rounded-3">
+                        <i class="bi bi-info-circle-fill fs-5"></i>
+                        <div class="small">
+                            <strong>Note:</strong> Matapos mong mag-submit, maghintay ng email message na naglalaman ng iyong <strong>Username at Password</strong> bago mag-login sa Learner Portal.
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <button type="button" class="btn btn-light" onclick="prevStep(3)"><i class="bi bi-arrow-left"></i> Back</button>
+                        <button type="submit" class="btn btn-success fw-bold px-4 py-2.5 rounded-3">
+                            <i class="bi bi-send-fill me-1"></i> Submit Application
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 24px; overflow: hidden;">
+                <div class="modal-body p-4 text-center">
+                    <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 64px; height: 64px; font-size: 1.8rem; box-shadow: 0 10px 25px rgba(16,185,129,0.35);">
+                        <i class="bi bi-check-lg"></i>
+                    </div>
+                    <h4 class="fw-bold text-navy mb-2">Application Submitted!</h4>
+                    <p class="text-secondary small mb-3">
+                        Salamat <strong id="successApplicantName" class="text-navy">Learner</strong>! Na-receive na ang iyong online application for ALS Culaba District.
+                    </p>
+                    
+                    <div class="p-3 rounded-3 mb-4 text-start" style="background: #fff8e6; border: 1.5px solid rgba(245, 158, 11, 0.4);">
+                        <div class="d-flex align-items-center gap-2 fw-bold text-dark mb-1" style="font-size: 0.88rem;">
+                            <i class="bi bi-envelope-exclamation-fill text-warning fs-5"></i>
+                            <span>WAIT FOR EMAIL CREDENTIALS</span>
+                        </div>
+                        <p class="mb-0 text-secondary" style="font-size: 0.8rem; line-height: 1.5;">
+                            Maghintay ng <strong>email message</strong> mula sa iyong Mobile Teacher. Didto ipadala ang iyong <strong>Username ug Password</strong> para maka-login ka sa ALS Learner Portal.
+                        </p>
+                    </div>
+
+                    <div class="d-flex gap-2 justify-content-center">
+                        <button type="button" class="btn btn-primary w-100 py-2.5 fw-bold rounded-3" onclick="goToLearnerLoginDemo()" style="background: linear-gradient(135deg, #10b981, #0d9488); border: none;">
+                            <i class="bi bi-box-arrow-in-right me-1"></i> Proceed to Learner Login Demo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function calculateAge() {
+            const bd = document.getElementById('birthdate').value;
+            if (!bd) return;
+            const birthDate = new Date(bd);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const m = today.getMonth() - birthDate.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            document.getElementById('age').value = age;
+        }
+
+        function nextStep(step) {
+            // Hide all sections
+            document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(`sec-${step}`).classList.add('active');
+
+            // Update Stepper
+            for (let i = 1; i <= 4; i++) {
+                const st = document.getElementById(`st-${i}`);
+                const conn = document.getElementById(`conn-${i}`);
+                if (i <= step) {
+                    st.classList.add('active');
+                    if (i < step) {
+                        st.classList.add('done');
+                        if (conn) conn.classList.add('done');
+                    }
+                } else {
+                    st.classList.remove('active', 'done');
+                    if (conn) conn.classList.remove('done');
+                }
+            }
+        }
+
+        function prevStep(step) {
+            nextStep(step);
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const fn = document.getElementById('first_name').value;
+            const ln = document.getElementById('last_name').value;
+            document.getElementById('successApplicantName').innerText = `${fn} ${ln}`;
+
+            const modal = new bootstrap.Modal(document.getElementById('successModal'));
+            modal.show();
+        }
+
+        function goToLearnerLoginDemo() {
+            if (window.parent && window.parent.openLearnerLogin) {
+                window.parent.openLearnerLogin();
+            } else {
+                window.location.href = 'learner_dashboard.html';
+            }
+        }
+    </script>
+</body>
+</html>
